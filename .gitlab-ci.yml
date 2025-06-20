@@ -1,0 +1,20 @@
+variables:
+  BUILD_DEPS: libamxc libamxp libamxd libamxb libamxo libamxs sah-lib-sahtrace-dev
+  BUILD_TARGET: libtr181-hosts
+  UTEST_COMPILE_FIRST: "on"
+  TEST_DEPS: "libamxut amxb-dummy"
+  PC_PACKAGE_DEPS: libamxc libamxp libamxd libamxb libamxo libamxs sah-lib-sahtrace-dev
+  PC_RUN_TEST: "on"
+  PC_XC_ARC_QV860: "off"
+  PC_XC_DTAG_HU: "off"
+  PC_XC_FT_ONTBOXES: "off"
+  PC_ANALYSIS_MAKEFILE: "on"
+  PC_ANALYSIS_TREE: "on"
+  PC_XC_GPLUSPLUS: "off"
+  PC_AUTO_OPENSOURCE: "on"
+  TEST_DEPS: "$COMPONENT_DEPS_DIR/libamxut $COMPONENT_DEPS_DIR/amxb-dummy"
+  PC_ANALYSIS_SAH_NAME: "off"
+  PC_XC_DETECT: "off"
+
+include:
+  - remote: 'https://gitlab.com/soft.at.home/ci/gitlab-ci/raw/main/ambiorix-default-pipeline.yml'

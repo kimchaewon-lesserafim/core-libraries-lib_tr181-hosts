@@ -1,0 +1,5 @@
+output*
+test/*/run_test
+*.swp
+*.out
+tags
