@@ -11,7 +11,8 @@ TARGET_A = $(OBJDIR)/$(COMPONENT).a
 # source directories
 SRCDIR = .
 INCDIR_PUB = ../include
-INCDIRS = $(INCDIR_PUB) $(if $(STAGINGDIR), $(STAGINGDIR)/include)
+INCDIR_PRIV = ../include_priv
+INCDIRS = $(INCDIR_PUB) $(INCDIR_PRIV) $(if $(STAGINGDIR), $(STAGINGDIR)/include)
 STAGING_LIBDIR = $(if $(STAGINGDIR), -L$(STAGINGDIR)/lib -L$(STAGINGDIR)/usr/lib)
 # files
 HEADERS = $(wildcard $(INCDIR_PUB)/hosts/*.h)
@@ -37,7 +38,7 @@ else
 	CFLAGS += -Wstrict-prototypes -Wold-style-definition -Wnested-externs -std=gnu11
 endif
 
-LDFLAGS += $(STAGING_LIBDIR) -shared -fPIC -lamxc -lamxp -lamxd -lamxb -lamxs -lsahtrace
+LDFLAGS += $(STAGING_LIBDIR) -shared -fPIC -lamxc -lamxp -lamxd -lamxb -lsahtrace
 
 # targets
 all: $(TARGET_SO) $(TARGET_A)

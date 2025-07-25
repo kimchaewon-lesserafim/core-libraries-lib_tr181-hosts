@@ -2,7 +2,7 @@
 **
 ** SPDX-License-Identifier: BSD-2-Clause-Patent
 **
-** SPDX-FileCopyrightText: Copyright (c) 2022 SoftAtHome
+** SPDX-FileCopyrightText: Copyright (c) 2025 SoftAtHome
 **
 ** Redistribution and use in source and binary forms, with or
 ** without modification, are permitted provided that the following
@@ -69,6 +69,7 @@
 
 #include "test_hosts_client.h"
 #include "hosts/client.h"
+#include "tr181_hosts.h"
 
 
 int test_hosts_client_setup(UNUSED void** state) {

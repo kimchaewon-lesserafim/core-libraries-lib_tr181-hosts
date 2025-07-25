@@ -2,7 +2,7 @@
 **
 ** SPDX-License-Identifier: BSD-2-Clause-Patent
 **
-** SPDX-FileCopyrightText: Copyright (c) 2021 SoftAtHome
+** SPDX-FileCopyrightText: Copyright (c) 2025 SoftAtHome
 **
 ** Redistribution and use in source and binary forms, with or
 ** without modification, are permitted provided that the following
@@ -119,24 +119,6 @@ int open_hostquery(const char* ip_address, amxp_slot_fn_t cb, void* userdata);
    Return the Host path Hosts.Host.X. based on ip address of all the Hosts.Host entries
  */
 void get_host(const char* ip_address, char** find_host);
-
-/**
-   @brief
-   Get the AMX bus context where the hosts object resides.
-
-   @details
-   Returns pointer to AMX bus structure or NULL if no hosts object was discovered.
- */
-amxb_bus_ctx_t* hosts_get_amxb_bus(void);
-
-/**
-   @brief
-   Get the name of the hosts root object
-
-   @details
-   @return The name of the root object
- */
-const char* hosts_get_root_obj_name(void);
 
 /**
    @}

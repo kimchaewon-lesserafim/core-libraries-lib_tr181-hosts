@@ -2,7 +2,7 @@
 **
 ** SPDX-License-Identifier: BSD-2-Clause-Patent
 **
-** SPDX-FileCopyrightText: Copyright (c) 2021 SoftAtHome
+** SPDX-FileCopyrightText: Copyright (c) 2025 SoftAtHome
 **
 ** Redistribution and use in source and binary forms, with or
 ** without modification, are permitted provided that the following
@@ -76,15 +76,14 @@
 #include <amxb/amxb.h>
 
 #include <hosts/client.h>
+#include "tr181_hosts.h"
 
 #define ME "hosts_client"
 
 static amxc_llist_t s_llSubs;        /*!< list of subscriptions */
 
 bool hosts_initialize(void) {
-    amxc_llist_init(&s_llSubs);
-
-    return true;
+    return (amxc_llist_init(&s_llSubs) == 0);
 }
 
 int open_hostquery(const char* ip_address, amxp_slot_fn_t cb, void* userdata) {
@@ -92,7 +91,6 @@ int open_hostquery(const char* ip_address, amxp_slot_fn_t cb, void* userdata) {
     amxb_subscription_t* subs = NULL;
     amxc_string_t sExpress;
     const char* path = "Hosts.Host.";
-    const char* expression = NULL;
 
     rv = amxc_string_init(&sExpress, 0);
     when_failed_trace(rv, exit, ERROR, "Failed to init string");
@@ -103,11 +101,8 @@ int open_hostquery(const char* ip_address, amxp_slot_fn_t cb, void* userdata) {
                         " && parameters.IPAddress == '%s'",
                         ip_address);
 
-    expression = amxc_string_get(&sExpress, 0);
-    when_null_trace(expression, exit, ERROR, "empty expression");
-
     rv = amxb_subscription_new(&subs, hosts_get_amxb_bus(), path,
-                               expression, cb, userdata);
+                               amxc_string_get(&sExpress, 0), cb, userdata);
     when_failed_trace(rv, exit, ERROR, "subscription failed on Hosts.Host. with userdata %p", userdata);
 
     amxc_llist_append(&s_llSubs, &subs->it);
@@ -121,11 +116,8 @@ void get_host(const char* ip_address, char** find_host) {
     amxc_var_t host;
 
     when_null_trace(ip_address, exit, ERROR, "empty ip address");
-
     amxc_var_init(&host);
-
     amxb_get(hosts_get_amxb_bus(), "Hosts.Host.", 0, &host, 3);
-
     amxc_var_for_each(host_params, GET_ARG(&host, "0")) {
         const char* host_params_ip_address = GET_CHAR(host_params, "IPAddress");
         if(host_params_ip_address != NULL) {
@@ -135,7 +127,6 @@ void get_host(const char* ip_address, char** find_host) {
             }
         }
     }
-
     amxc_var_clean(&host);
 
 exit:
