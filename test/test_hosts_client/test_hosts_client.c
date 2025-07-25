@@ -106,7 +106,7 @@ void test_hosts_client_open_hostquery(UNUSED void** state) {
 
 void test_hosts_client_get_host(UNUSED void** state) {
     char* ip_address = "192.168.1.3";
-    char* find_host;
+    char* find_host = NULL;
 
     get_host(ip_address, &find_host);
 

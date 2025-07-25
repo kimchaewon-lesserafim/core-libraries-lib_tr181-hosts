@@ -92,6 +92,7 @@ int open_hostquery(const char* ip_address, amxp_slot_fn_t cb, void* userdata) {
     amxb_subscription_t* subs = NULL;
     amxc_string_t sExpress;
     const char* path = "Hosts.Host.";
+    const char* expression = NULL;
 
     rv = amxc_string_init(&sExpress, 0);
     when_failed_trace(rv, exit, ERROR, "Failed to init string");
@@ -102,11 +103,11 @@ int open_hostquery(const char* ip_address, amxp_slot_fn_t cb, void* userdata) {
                         " && parameters.IPAddress == '%s'",
                         ip_address);
 
-    const char* p = amxc_string_get(&sExpress, 0);
-    when_null_trace(p, exit, ERROR, "empty path");
+    expression = amxc_string_get(&sExpress, 0);
+    when_null_trace(expression, exit, ERROR, "empty expression");
 
     rv = amxb_subscription_new(&subs, hosts_get_amxb_bus(), path,
-                               p, cb, userdata);
+                               expression, cb, userdata);
     when_failed_trace(rv, exit, ERROR, "subscription failed on Hosts.Host. with userdata %p", userdata);
 
     amxc_llist_append(&s_llSubs, &subs->it);
@@ -118,12 +119,16 @@ exit:
 
 void get_host(const char* ip_address, char** find_host) {
     amxc_var_t host;
+
+    when_null_trace(ip_address, exit, ERROR, "empty ip address");
+
     amxc_var_init(&host);
+
     amxb_get(hosts_get_amxb_bus(), "Hosts.Host.", 0, &host, 3);
 
     amxc_var_for_each(host_params, GET_ARG(&host, "0")) {
         const char* host_params_ip_address = GET_CHAR(host_params, "IPAddress");
-        if((ip_address != NULL) && (host_params_ip_address != NULL)) {
+        if(host_params_ip_address != NULL) {
             if(strcmp(ip_address, host_params_ip_address) == 0) {
                 *find_host = strdup(amxc_var_key(host_params));
                 break;
@@ -132,6 +137,9 @@ void get_host(const char* ip_address, char** find_host) {
     }
 
     amxc_var_clean(&host);
+
+exit:
+    return;
 }
 
 static void s_llistCleanSubs(amxc_llist_it_t* it) {
